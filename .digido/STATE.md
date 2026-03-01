@@ -5,8 +5,8 @@
 | Field | Value |
 |-------|-------|
 | Phase | 6 — פריסה לאוויר (Firebase Hosting) |
-| Task | Phase 6 Planning |
-| Status | ✅ Planning Complete. Ready for Execution. |
+| Task | Phase 6 Execution |
+| Status | ✅ Execution Complete. Phase verified. |
 | Date | 2026-03-01 |
 
 ## Completed
@@ -21,6 +21,7 @@
 - ✅ Phase 4.2 — טופס גישה
 - ✅ Phase 4.3 — חוקי אבטחה Firebase
 - ✅ Phase 5.1 — עיצוב מודרני וצבעוני
+- ✅ Phase 6.1 — פריסה ל-Firebase Hosting
 
 ## Next Steps (עתידי)
 
