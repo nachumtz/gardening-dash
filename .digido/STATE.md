@@ -4,9 +4,9 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | 6 — פריסה לאוויר (Firebase Hosting) |
-| Task | Phase 6 Execution |
-| Status | ✅ Execution Complete. Phase verified. |
+| Phase | 7 — רישום משתמשים ואישור מנהל |
+| Task | Phase 7 Planning |
+| Status | ✅ Planning Complete. Ready for Execution. |
 | Date | 2026-03-01 |
 
 ## Completed
@@ -25,4 +25,4 @@
 
 ## Next Steps (עתידי)
 
-- `/execute 6.1` — התחלת פריסה ל-Firebase Hosting
+- השלמת תכנון פאזה 7 ומעבר לביצוע באמצעות `/execute 7.1`
