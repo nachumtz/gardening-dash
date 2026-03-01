@@ -5,7 +5,7 @@
 | Field | Value |
 |-------|-------|
 | Phase | 7 — רישום משתמשים ואישור מנהל |
-| Task | Phase 7.1 Execution |
+| Task | Phase 7.2 Execution |
 | Status | 🚧 Executing... |
 | Date | 2026-03-01 |
 

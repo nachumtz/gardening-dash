@@ -12,10 +12,12 @@ import { useKPIs } from './hooks/useKPIs';
 import { useFirestoreData } from './hooks/useFirestoreData';
 import { useAuth } from './hooks/useAuth';
 import Login from './components/auth/Login';
+import Register from './components/auth/Register';
+import PendingApproval from './components/auth/PendingApproval';
 
 export default function App() {
-  const { user } = useAuth();
-  const { data: rawData, isLoading, error } = useFirestoreData();
+  const { user, appUser, loading: authLoading } = useAuth();
+  const { data: rawData, isLoading: dataLoading, error } = useFirestoreData();
 
   const { filterState, setFilterState, filteredData } = useFilters(rawData);
   const kpis = useKPIs(filteredData);
@@ -23,6 +25,7 @@ export default function App() {
   const [isExporting, setIsExporting] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
   const [showImport, setShowImport] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   const exportToPDF = async () => {
     if (!dashboardRef.current) return;
@@ -43,13 +46,41 @@ export default function App() {
     }
   };
 
-  // Auth Guard
-  if (!user) {
-    return <Login />;
+  // 1. Initial Auth Loading State
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent"></div>
+      </div>
+    );
   }
 
-  // Loading state
-  if (isLoading) {
+  // 2. Not Authenticated - Show Login or Register
+  if (!user) {
+    if (authMode === 'register') {
+      return <Register onSwitchToLogin={() => setAuthMode('login')} />;
+    }
+    return <Login onSwitchToRegister={() => setAuthMode('register')} />;
+  }
+
+  // 3. Authenticated but waiting for Firestore AppUser doc (or it's missing)
+  // We briefly show loading while the onSnapshot fetches the doc.
+  if (!appUser) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent"></div>
+        <p className="mt-4 text-slate-400">טוען פרופיל משתמש...</p>
+      </div>
+    );
+  }
+
+  // 4. Authenticated but Pending (or Rejected) Approval
+  if (appUser.status !== 'approved' && appUser.role !== 'admin') {
+    return <PendingApproval />;
+  }
+
+  // 5. Authenticated & Approved - Loading Dashboard Data
+  if (dataLoading) {
     return (
       <div className="min-h-screen bg-[var(--color-page-bg)] flex flex-col items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-[var(--color-primary)] border-t-transparent"></div>

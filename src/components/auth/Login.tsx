@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { authService } from '../../lib/authService';
-import { Lock, Mail, AlertCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle, UserPlus } from 'lucide-react';
 
-export default function Login() {
+export default function Login({ onSwitchToRegister }: { onSwitchToRegister: () => void }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -84,11 +84,21 @@ export default function Login() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2.5 px-4 rounded-lg shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-slate-800 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                            className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2.5 px-4 rounded-lg shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-slate-800 disabled:opacity-50 disabled:cursor-not-allowed mt-4"
                         >
                             {loading ? 'מתחבר...' : 'התחבר'}
                         </button>
                     </form>
+
+                    <div className="mt-6 text-center text-sm font-medium text-slate-400 border-t border-slate-700 pt-6">
+                        <p>עדיין אין לך חשבון?</p>
+                        <button
+                            onClick={onSwitchToRegister}
+                            className="text-emerald-400 hover:text-emerald-300 hover:underline flex items-center justify-center gap-1 mx-auto mt-2 transition-colors"
+                        >
+                            <UserPlus className="h-4 w-4" /> צור משתמש חדש
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
