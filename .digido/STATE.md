@@ -4,9 +4,9 @@
 
 | Field | Value |
 |-------|-------|
-| Phase | 4 — אימות משתמשים |
-| Task | Phase 4 Execution |
-| Status | ✅ Execution Complete. Phase verified. |
+| Phase | 6 — פריסה לאוויר (Firebase Hosting) |
+| Task | Phase 6 Planning |
+| Status | ✅ Planning Complete. Ready for Execution. |
 | Date | 2026-03-01 |
 
 ## Completed
