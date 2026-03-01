@@ -10,8 +10,11 @@ import { FileUploader } from './components/upload/FileUploader';
 import { useFilters } from './hooks/useFilters';
 import { useKPIs } from './hooks/useKPIs';
 import { useFirestoreData } from './hooks/useFirestoreData';
+import { useAuth } from './hooks/useAuth';
+import Login from './components/auth/Login';
 
 export default function App() {
+  const { user } = useAuth();
   const { data: rawData, isLoading, error } = useFirestoreData();
 
   const { filterState, setFilterState, filteredData } = useFilters(rawData);
@@ -39,6 +42,11 @@ export default function App() {
       setIsExporting(false);
     }
   };
+
+  // Auth Guard
+  if (!user) {
+    return <Login />;
+  }
 
   // Loading state
   if (isLoading) {

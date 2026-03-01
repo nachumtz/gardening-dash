@@ -2,7 +2,8 @@ import React from 'react';
 import { Button } from '../ui';
 import { FilterPanel } from '../filters/FilterPanel';
 import { FilterState, SalesRow } from '@/types';
-import { Download, Plus, FileUp } from 'lucide-react';
+import { Download, Plus, FileUp, LogOut } from 'lucide-react';
+import { authService } from '../../lib/authService';
 
 interface SidebarProps {
     rawData: SalesRow[];
@@ -39,6 +40,10 @@ export function Sidebar({ rawData, filterState, setFilterState, onExportPDF, isE
                 <Button variant="outline" className="w-full font-semibold bg-white" onClick={onExportPDF} disabled={isExporting}>
                     <Download className="ml-2 h-4 w-4" />
                     {isExporting ? 'מייצא...' : 'ייצוא ל-PDF'}
+                </Button>
+                <Button variant="outline" className="w-full font-semibold bg-white text-rose-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200" onClick={() => authService.logout()}>
+                    <LogOut className="ml-2 h-4 w-4" />
+                    התנתק
                 </Button>
             </div>
         </aside>
