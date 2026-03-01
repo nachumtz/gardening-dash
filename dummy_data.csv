@@ -1,0 +1,11 @@
+Date,Category,Product,Sales Agent,Payment Method,Total Amount,Quantity
+2024-01-01,Garden,Garden Hose,John Doe,Credit Card,50.00,2
+2024-01-02,Decor,Garden Gnome,Jane Smith,PayPal,25.50,1
+2024-01-03,Tools,Shovel,John Doe,Credit Card,30.00,1
+2024-01-05,Garden,Seeds,Mike Ross,Cash,15.00,3
+2024-02-01,Decor,Outdoor Lights,Jane Smith,Credit Card,120.00,1
+2024-02-10,Tools,Rake,John Doe,PayPal,40.00,1
+2024-02-15,Garden,Fertilizer,Mike Ross,Credit Card,60.00,2
+2024-03-01,Garden,Pruner,John Doe,Cash,22.00,1
+2024-03-05,Decor,Flower Pot,Jane Smith,PayPal,18.00,2
+2024-03-10,Tools,Wheelbarrow,Mike Ross,Credit Card,150.00,1

@@ -38,7 +38,7 @@ export function SalesTrendChart({ data }: { data: SalesRow[] }) {
                     formatter={(val: any) => [`₪${val.toLocaleString()}`, 'סכום']}
                     contentStyle={{ direction: 'rtl', textAlign: 'right' }}
                 />
-                <Line type="monotone" dataKey="value" stroke="var(--color-primary)" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="value" stroke="var(--color-primary)" strokeWidth={3} dot={{ r: 4, fill: 'var(--color-primary)' }} activeDot={{ r: 6, fill: 'var(--color-primary)', stroke: 'white', strokeWidth: 2 }} />
             </LineChart>
         </ResponsiveContainer>
     );

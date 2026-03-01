@@ -1,4 +1,5 @@
 export interface SalesRow {
+    id?: string;
     Date: Date;
     Category: string;
     Product: string;

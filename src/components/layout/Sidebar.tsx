@@ -2,18 +2,19 @@ import React from 'react';
 import { Button } from '../ui';
 import { FilterPanel } from '../filters/FilterPanel';
 import { FilterState, SalesRow } from '@/types';
-import { Download } from 'lucide-react';
+import { Download, Plus, FileUp } from 'lucide-react';
 
 interface SidebarProps {
     rawData: SalesRow[];
     filterState: FilterState;
     setFilterState: React.Dispatch<React.SetStateAction<FilterState>>;
-    onReset: () => void;
     onExportPDF: () => void;
     isExporting: boolean;
+    onAddSale: () => void;
+    onImportFile: () => void;
 }
 
-export function Sidebar({ rawData, filterState, setFilterState, onReset, onExportPDF, isExporting }: SidebarProps) {
+export function Sidebar({ rawData, filterState, setFilterState, onExportPDF, isExporting, onAddSale, onImportFile }: SidebarProps) {
     return (
         <aside className="w-[280px] h-screen fixed top-0 right-0 bg-[var(--color-primary-bg)] border-l border-[var(--color-primary-border)] overflow-y-auto flex flex-col scrollbar-thin z-20 shadow-sm">
             <div className="p-6 pb-2">
@@ -27,12 +28,17 @@ export function Sidebar({ rawData, filterState, setFilterState, onReset, onExpor
             </div>
 
             <div className="p-6 border-t border-[var(--color-primary-border)] mt-auto sticky bottom-0 bg-[var(--color-primary-bg)] z-10 flex flex-col gap-3">
-                <Button variant="default" className="w-full font-semibold" onClick={onExportPDF} disabled={isExporting}>
+                <Button variant="default" className="w-full font-semibold" onClick={onAddSale}>
+                    <Plus className="ml-2 h-4 w-4" />
+                    הוסף מכירה
+                </Button>
+                <Button variant="outline" className="w-full font-semibold bg-white" onClick={onImportFile}>
+                    <FileUp className="ml-2 h-4 w-4" />
+                    ייבוא מקובץ
+                </Button>
+                <Button variant="outline" className="w-full font-semibold bg-white" onClick={onExportPDF} disabled={isExporting}>
                     <Download className="ml-2 h-4 w-4" />
                     {isExporting ? 'מייצא...' : 'ייצוא ל-PDF'}
-                </Button>
-                <Button variant="outline" className="w-full bg-white font-semibold" onClick={onReset}>
-                    שנה קובץ
                 </Button>
             </div>
         </aside>

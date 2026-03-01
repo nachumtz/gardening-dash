@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { SalesRow } from '@/types';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
-const COLORS = ['#2E7D32', '#4CAF50', '#81C784', '#A5D6A7', '#1B5E20', '#388E3C'];
+const COLORS = ['#6366F1', '#F43F5E', '#F59E0B', '#10B981', '#0EA5E9', '#8B5CF6'];
 
 export function SalesByAgentChart({ data }: { data: SalesRow[] }) {
     const chartData = useMemo(() => {

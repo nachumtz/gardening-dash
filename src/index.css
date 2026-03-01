@@ -3,15 +3,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #2E7D32;
-  --color-primary-light: #4CAF50;
-  --color-primary-bg: #F1F8E9;
-  --color-primary-border: #C8E6C9;
+  --color-primary: #6366F1; /* Indigo */
+  --color-primary-light: #818CF8;
+  --color-primary-bg: #F8FAFC; /* Slate-50 */
+  --color-primary-border: #E2E8F0; /* Slate-200 */
 
-  --color-text: #212121;
-  --color-text-secondary: #616161;
+  --color-text: #1E293B; /* Slate-800 */
+  --color-text-secondary: #64748B; /* Slate-500 */
   --color-card-bg: #FFFFFF;
-  --color-page-bg: #F5F5F5;
+  --color-page-bg: #F1F5F9; /* Slate-100 */
+
+  /* Chart Colors */
+  --color-chart-1: #6366F1; /* Indigo */
+  --color-chart-2: #F43F5E; /* Rose */
+  --color-chart-3: #F59E0B; /* Amber */
+  --color-chart-4: #10B981; /* Emerald */
+  --color-chart-5: #0EA5E9; /* Sky Blue */
+  --color-chart-6: #8B5CF6; /* Violet */
 }
 
 body {
