@@ -14,6 +14,7 @@ import { useAuth } from './hooks/useAuth';
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
 import PendingApproval from './components/auth/PendingApproval';
+import { AdminPanel } from './components/admin/AdminPanel';
 
 export default function App() {
   const { user, appUser, loading: authLoading } = useAuth();
@@ -26,6 +27,7 @@ export default function App() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [showImport, setShowImport] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [currentView, setCurrentView] = useState<'dashboard' | 'admin'>('dashboard');
 
   const exportToPDF = async () => {
     if (!dashboardRef.current) return;
@@ -136,15 +138,24 @@ export default function App() {
         isExporting={isExporting}
         onAddSale={() => setShowAddForm(true)}
         onImportFile={() => setShowImport(true)}
+        appUser={appUser}
+        currentView={currentView}
+        onSwitchView={setCurrentView}
       />
       {showAddForm && <AddSaleForm onClose={() => setShowAddForm(false)} />}
       {showImport && <FileUploader onClose={() => setShowImport(false)} />}
       <main className="flex-1 mr-[280px] p-6 lg:p-8 w-full max-w-[calc(100%-280px)]">
-        <div className="max-w-7xl mx-auto space-y-8" ref={dashboardRef}>
-          <KPICards kpis={kpis} />
-          <ChartsGrid data={filteredData} />
-          <DataPreview data={filteredData} />
-        </div>
+        {currentView === 'admin' ? (
+          <div className="max-w-6xl mx-auto mt-4">
+            <AdminPanel />
+          </div>
+        ) : (
+          <div className="max-w-7xl mx-auto space-y-8" ref={dashboardRef}>
+            <KPICards kpis={kpis} />
+            <ChartsGrid data={filteredData} />
+            <DataPreview data={filteredData} />
+          </div>
+        )}
       </main>
     </div>
   );
