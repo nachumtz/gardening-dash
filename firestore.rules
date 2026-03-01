@@ -16,8 +16,12 @@ service cloud.firestore {
       allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
       allow create: if request.auth != null && 
                     request.auth.uid == userId &&
-                    request.resource.data.role == 'user' &&
-                    request.resource.data.status == 'pending';
+                    (
+                      // Regular users can only self-provision as pending user
+                      (request.resource.data.role == 'user' && request.resource.data.status == 'pending') ||
+                      // Admin email can self-provision as admin approved
+                      (request.auth.token.email == 'nachum.tzur@gmail.com' && request.resource.data.role == 'admin' && request.resource.data.status == 'approved')
+                    );
       allow update, delete: if isAdmin();
     }
 
