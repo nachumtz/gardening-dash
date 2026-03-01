@@ -14,13 +14,21 @@ interface UseFirestoreDataReturn {
  * Automatically cleans up the listener on unmount.
  */
 export function useFirestoreData(): UseFirestoreDataReturn {
-    const { user } = useAuth();
+    const { user, appUser } = useAuth();
     const [data, setData] = useState<SalesRow[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<Error | null>(null);
 
     useEffect(() => {
-        if (!user) {
+        // Wait until we have both the Auth user and their Firestore profile
+        if (!user || !appUser) {
+            setData([]);
+            setIsLoading(false);
+            return;
+        }
+
+        // If the user is neither approved nor an admin, do not subscribe (preventing permission error)
+        if (appUser.status !== 'approved' && appUser.role !== 'admin') {
             setData([]);
             setIsLoading(false);
             return;
@@ -45,7 +53,7 @@ export function useFirestoreData(): UseFirestoreDataReturn {
             console.log('[useFirestoreData] Unsubscribing from Firestore');
             unsubscribe();
         };
-    }, [user]);
+    }, [user, appUser]);
 
     return { data, isLoading, error };
 }
