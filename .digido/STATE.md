@@ -5,8 +5,8 @@
 | Field | Value |
 |-------|-------|
 | Phase | 7 — רישום משתמשים ואישור מנהל |
-| Task | Phase 7 Planning |
-| Status | ✅ Planning Complete. Ready for Execution. |
+| Task | Phase 7.1 Execution |
+| Status | 🚧 Executing... |
 | Date | 2026-03-01 |
 
 ## Completed

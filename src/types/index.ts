@@ -23,3 +23,11 @@ export interface KPIs {
     topAgent: string;
     topAgentRevenue: number;
 }
+
+export interface AppUser {
+    uid: string;
+    email: string;
+    role: 'admin' | 'user';
+    status: 'pending' | 'approved' | 'rejected';
+    createdAt: string;
+}

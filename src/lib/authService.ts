@@ -3,7 +3,8 @@ import {
     signOut,
     createUserWithEmailAndPassword
 } from 'firebase/auth';
-import { auth } from './firebase';
+import { doc, setDoc } from 'firebase/firestore';
+import { auth, db } from './firebase';
 
 export const authService = {
     /**
@@ -14,10 +15,24 @@ export const authService = {
     },
 
     /**
-     * Register a new user with email and password
+     * Register a new user with email and password,
+     * and initialize their Firestore user document as 'pending'.
      */
     register: async (email: string, password: string) => {
-        return createUserWithEmailAndPassword(auth, email, password);
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Create user document in Firestore
+        const userRef = doc(db, 'users', user.uid);
+        await setDoc(userRef, {
+            uid: user.uid,
+            email: user.email,
+            role: email === 'nachum.tzur@gmail.com' ? 'admin' : 'user',
+            status: 'pending',
+            createdAt: new Date().toISOString()
+        });
+
+        return userCredential;
     },
 
     /**
